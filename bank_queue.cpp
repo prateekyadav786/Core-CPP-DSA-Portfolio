@@ -8,7 +8,7 @@ int main() {
     queue<string> bankQueue;
     int choice;
     string customerName;
-    int tokenNumber = 100;
+    int tokenNumber = 100; // Pehla token 101 se start hoga
 
     while (true) {
         cout << "\n=====================================" << endl;
@@ -23,11 +23,17 @@ int main() {
         cout << "Enter your choice: ";
         cin >> choice;
 
+        // Choice ke baad buffer clear karne ke liye taaki getline sahi chale
+        cin.ignore(); 
+
         if (choice == 1) {
-            cout << "Enter Customer Name: "; cin >> customerName;
+            cout << "Enter Customer Name: ";
+            getline(cin, customerName); // Ab spaces wale naam (e.g., "Prateek Yadav") bhi chalenge
+            
             tokenNumber++;
             bankQueue.push(customerName + " (Token #" + to_string(tokenNumber) + ")");
             cout << "[✔] Token Issued for " << customerName << " | Ticket: #" << tokenNumber << endl;
+            
         } else if (choice == 2) {
             if (!bankQueue.empty()) {
                 cout << "\n[📢 NOW SERVING]: " << bankQueue.front() << endl;
@@ -47,7 +53,7 @@ int main() {
             cout << "Exiting System. Have a great day!" << endl;
             break;
         } else {
-            cout << "[!] Invalid Choice." << endl;
+            cout << "[!] Invalid Choice. Please enter a number between 1 and 5." << endl;
         }
     }
     return 0;
