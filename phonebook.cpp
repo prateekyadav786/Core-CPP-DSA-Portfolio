@@ -16,6 +16,17 @@ private:
 public:
     Phonebook() { head = nullptr; }
 
+    // DESTRUCTOR: Memory Leak se bachne ke liye saare nodes ko delete karega
+    ~Phonebook() {
+        Contact* temp = head;
+        while (temp != nullptr) {
+            Contact* nextContact = temp->next;
+            delete temp; // Memory free ki ja rahi hai
+            temp = nextContact;
+        }
+        head = nullptr;
+    }
+
     void addContact(string name, string phone) {
         Contact* newContact = new Contact();
         newContact->name = name;
@@ -70,13 +81,22 @@ int main() {
         cout << "-------------------------------------" << endl;
         cout << "Enter your choice: ";
         cin >> choice;
+        
+        // Choice input ke baad buffer clear karne ke liye
+        cin.ignore(); 
 
         if (choice == 1) {
-            cout << "Enter Name: "; cin >> name;
-            cout << "Enter Phone Number: "; cin >> phone;
+            cout << "Enter Name: "; 
+            getline(cin, name); // Spaces handle karne ke liye
+            
+            cout << "Enter Phone Number: "; 
+            getline(cin, phone); // Taaki gap ya strings sahi se handle ho ske
+            
             myBook.addContact(name, phone);
         } else if (choice == 2) {
-            cout << "Enter Name to Search: "; cin >> name;
+            cout << "Enter Name to Search: "; 
+            getline(cin, name);
+            
             myBook.searchContact(name);
         } else if (choice == 3) {
             myBook.displayAll();
